@@ -1,0 +1,32 @@
+@layouts.app({ title: 'Backoffice — Vídeos' })
+  @page({ title: 'Backoffice — Vídeos', description: 'Lista de todos os vídeos cadastrados.' })
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--line-2);">
+            <th style="text-align: left; padding: 8px 12px;">ID</th>
+            <th style="text-align: left; padding: 8px 12px;">Título</th>
+            <th style="text-align: left; padding: 8px 12px;">Perfil</th>
+            <th style="text-align: left; padding: 8px 12px;">Status</th>
+            <th style="text-align: left; padding: 8px 12px;">Publicado em</th>
+          </tr>
+        </thead>
+        <tbody>
+          @each(video in videos)
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 8px 12px; color: var(--subtle);">{{ video.id }}</td>
+              <td style="padding: 8px 12px;">
+                <a href="{{ route('videos.show', { id: video.id }) }}">{{ video.title }}</a>
+              </td>
+              <td style="padding: 8px 12px;">{{ video.profile ? video.profile.displayName : '—' }}</td>
+              <td style="padding: 8px 12px;">{{ video.status }}</td>
+              <td style="padding: 8px 12px; color: var(--subtle);">
+                {{ video.createdAt ? video.createdAt.toFormat('dd/MM/yyyy') : '—' }}
+              </td>
+            </tr>
+          @end
+        </tbody>
+      </table>
+    </div>
+  @end
+@end

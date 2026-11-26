@@ -1,0 +1,30 @@
+@layouts.app({ title: 'Backoffice — Contas' })
+  @page({ title: 'Backoffice — Contas', description: 'Lista de todas as contas cadastradas.' })
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--line-2);">
+            <th style="text-align: left; padding: 8px 12px;">ID</th>
+            <th style="text-align: left; padding: 8px 12px;">Nome</th>
+            <th style="text-align: left; padding: 8px 12px;">E-mail</th>
+            <th style="text-align: left; padding: 8px 12px;">Role</th>
+            <th style="text-align: left; padding: 8px 12px;">Perfil público</th>
+            <th style="text-align: left; padding: 8px 12px;">Cadastro</th>
+          </tr>
+        </thead>
+        <tbody>
+          @each(user in users)
+            <tr style="border-bottom: 1px solid var(--line);">
+              <td style="padding: 8px 12px; color: var(--subtle);">{{ user.id }}</td>
+              <td style="padding: 8px 12px;">{{ user.fullName || '—' }}</td>
+              <td style="padding: 8px 12px;">{{ user.email }}</td>
+              <td style="padding: 8px 12px;">{{ user.role }}</td>
+              <td style="padding: 8px 12px;">{{ user.profile ? user.profile.displayName : '—' }}</td>
+              <td style="padding: 8px 12px; color: var(--subtle);">{{ user.createdAt.toFormat('dd/MM/yyyy') }}</td>
+            </tr>
+          @end
+        </tbody>
+      </table>
+    </div>
+  @end
+@end

@@ -1,12 +1,17 @@
 {{--
-  Top-level app navigation. Add an entry here for every new area of your
-  app, and it shows up in the navigation bar with its active state handled.
+  Navegação principal da aplicação Velvet.
 --}}
-@let(nav = [{ label: 'Dashboard', route: 'dashboard', icon: 'lucide:house' }])
+@let(nav = [
+  { label: 'Feed', route: 'videos.index', icon: 'lucide:play' },
+  { label: 'Publicar vídeo', route: 'videos.create', icon: 'lucide:upload' },
+  { label: 'Minha conta', route: 'dashboard', icon: 'lucide:house' },
+  { label: 'BO Contas', route: 'bo.users.index', icon: 'lucide:users' },
+  { label: 'BO Vídeos', route: 'bo.videos.index', icon: 'lucide:film' },
+])
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
 <html
-  lang="en-us"
+  lang="pt-BR"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',
@@ -17,7 +22,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ pageTitle ? `${pageTitle} - AdonisJS` : 'AdonisJS — Starter Kit' }}</title>
+    <title>{{ pageTitle ? `${pageTitle} — Velvet` : 'Velvet' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
@@ -27,11 +32,20 @@
         @!logo({ size: 28 })
         <div class="header__right">
           @!themeToggle()
-          @form({ route: 'session.destroy', method: 'POST' })
-            <button type="submit" class="btn btn--secondary btn--sm">
-              @svg('lucide:log-out', { width: 15, height: 15 })
-              Log out
-            </button>
+          @if(auth?.user)
+            @form({ route: 'session.destroy', method: 'POST' })
+              <button type="submit" class="btn btn--secondary btn--sm">
+                @svg('lucide:log-out', { width: 15, height: 15 })
+                Sair
+              </button>
+            @end
+          @else
+            @link({ route: 'session.create', class: 'btn btn--ghost btn--sm' })
+              Entrar
+            @end
+            @link({ route: 'new_account.create', class: 'btn btn--primary btn--sm' })
+              Criar conta
+            @end
           @end
         </div>
       </div>

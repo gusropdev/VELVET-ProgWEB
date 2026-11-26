@@ -1,0 +1,50 @@
+@layouts.app({ title: 'Feed' })
+  @page({ title: 'Velvet', description: 'Descubra profissionais.' })
+    <form method="GET" action="{{ route('videos.index') }}" style="margin-bottom: 24px; display: flex; gap: 8px;">
+      <input
+        type="search"
+        name="q"
+        value="{{ q || '' }}"
+        placeholder="Buscar por título ou descrição..."
+        class="field__input"
+        style="flex: 1;"
+      />
+      <button type="submit" class="btn btn--primary btn--sm">Buscar</button>
+      @if(q)
+        <a href="{{ route('videos.index') }}" class="btn btn--secondary btn--sm">Limpar</a>
+      @end
+    </form>
+
+    @if(videos.length === 0)
+      <p style="color: var(--subtle);">Nenhum vídeo encontrado.</p>
+    @else
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        @each(video in videos)
+          <div style="border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--card); overflow: hidden;">
+            @if(video.thumbnailUrl)
+              <img src="{{ video.thumbnailUrl }}" alt="{{ video.title }}" style="width: 100%; max-height: 240px; object-fit: cover;" />
+            @end
+            <div style="padding: 16px;">
+              <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 600;">
+                <a href="{{ route('videos.show', { id: video.id }) }}" style="text-decoration: none; color: inherit;">
+                  {{ video.title }}
+                </a>
+              </h2>
+              <p style="margin: 0 0 8px; color: var(--muted); font-size: 14px;">
+                por <strong>{{ video.profile?.displayName || 'Criador' }}</strong>
+              </p>
+              @if(video.description)
+                <p style="margin: 0; font-size: 14px; color: var(--ink-2);">{{ video.description }}</p>
+              @end
+              <div style="margin-top: 14px;">
+                <a href="{{ route('videos.show', { id: video.id }) }}" class="btn btn--secondary btn--sm">
+                  Ver vídeo
+                </a>
+              </div>
+            </div>
+          </div>
+        @end
+      </div>
+    @end
+  @end
+@end

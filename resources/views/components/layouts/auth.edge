@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html
-  lang="en-us"
+  lang="pt-BR"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',
@@ -11,7 +11,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AdonisJS — Starter Kit</title>
+    <title>Velvet — Acesso</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
@@ -28,21 +28,16 @@
           @!themeToggle()
         </div>
 
-        <p class="auth__quote">Auth, kept intentionally minimal so you can build it your way.</p>
+        <p class="auth__quote">Descoberta de perfis profissionais através de vídeos curtos.</p>
 
         <div>
-          <div class="pitch__t">Looking for production-ready auth?</div>
+          <div class="pitch__t">Plataforma (+18)</div>
           <p class="pitch__p">
-            Check out Feature packs, production-ready full-stack components from the creator of AdonisJS.
+            Explore o catálogo público de vídeos ou crie uma conta para gerenciar seu perfil profissional.
           </p>
-          <a
-            class="il pitch__a"
-            href="https://plus.adonisjs.com/feature-packs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Explore Feature packs →
-          </a>
+          @link({ route: 'videos.index', class: 'il pitch__a' })
+            Explorar feed →
+          @end
         </div>
       </aside>
     </div>

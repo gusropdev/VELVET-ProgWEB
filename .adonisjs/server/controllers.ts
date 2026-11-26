@@ -4,6 +4,11 @@
  */
 
 export const controllers = {
+  BoUsers: () => import('#controllers/bo_users_controller'),
+  BoVideos: () => import('#controllers/bo_videos_controller'),
+  Dashboard: () => import('#controllers/dashboard_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  ProfessionalProfiles: () => import('#controllers/professional_profiles_controller'),
   Session: () => import('#controllers/session_controller'),
+  Videos: () => import('#controllers/videos_controller'),
 }

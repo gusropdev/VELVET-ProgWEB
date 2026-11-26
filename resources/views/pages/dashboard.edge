@@ -1,17 +1,37 @@
 @layouts.app({ title: 'Dashboard' })
-  @page()
-    <div class="empty">
-      <div class="empty__mark">
-        @svg('lucide:layout-grid', { width: 22, height: 22 })
+  @page({ title: 'Olá, ' + user.fullName })
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 480px;">
+
+      @if(user.role === 'professional')
+        <p>Você é um profissional cadastrado no Velvet.</p>
+        <div style="display: flex; gap: 8px;">
+          @link({ route: 'videos.create', class: 'btn btn--primary btn--sm' })
+            Publicar vídeo
+          @end
+          @link({ route: 'videos.index', class: 'btn btn--secondary btn--sm' })
+            Ver feed
+          @end
+        </div>
+      @else
+        <p>Você está cadastrado como usuário comum. Quer divulgar seus serviços?</p>
+        @link({ route: 'profiles.create', class: 'btn btn--primary btn--sm' })
+          Tornar-se profissional
+        @end
+      @end
+
+      <hr style="border: none; border-top: 1px solid var(--line-2); margin: 8px 0;" />
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        @link({ route: 'videos.index', class: 'btn btn--secondary btn--sm' })
+          Feed de vídeos
+        @end
+        @link({ route: 'bo.users.index', class: 'btn btn--secondary btn--sm' })
+          Backoffice — Contas
+        @end
+        @link({ route: 'bo.videos.index', class: 'btn btn--secondary btn--sm' })
+          Backoffice — Vídeos
+        @end
       </div>
-      <h1>Your dashboard is ready</h1>
-      <p>
-        It's empty on purpose. A clean starting point with nothing to undo. Add your first route and component to begin.
-      </p>
-      <p class="mono" style="font-size: 12.5px; color: var(--subtle); margin-top: 4px;">
-        Start in
-        <span class="kbd">resources/views/pages/dashboard.edge</span>
-      </p>
     </div>
   @end
 @end
