@@ -1,0 +1,35 @@
+@layouts.app({ title: profile.displayName })
+  @page({ title: profile.displayName })
+    @if(profile.city)
+      <p>Cidade: {{ profile.city }}</p>
+    @end
+
+    @if(profile.bio)
+      <p>{{ profile.bio }}</p>
+    @end
+
+    @if(profile.category)
+      <p>Especialidade: {{ profile.category }}</p>
+    @end
+
+    <h2>Vídeos publicados</h2>
+
+    @if(videos.length === 0)
+      <p>Este perfil ainda não tem vídeos publicados.</p>
+    @else
+      <ul>
+        @each(video in videos)
+          <li>
+            <a href="{{ route('videos.show', { id: video.id }) }}">
+              {{ video.title }}
+            </a>
+          </li>
+        @end
+      </ul>
+    @end
+
+    @link({ route: 'videos.index' })
+      Voltar ao feed
+    @end
+  @end
+@end

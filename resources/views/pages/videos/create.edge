@@ -6,7 +6,7 @@
       Publicando como: <strong>{{ profile.displayName }}</strong>
     </p>
 
-    @form({ route: 'videos.store', method: 'POST' })
+      @form({ route: 'videos.store', method: 'POST', enctype: 'multipart/form-data' })
 
       @field.root({ name: 'title' })
         @!field.label({ text: 'Título' })
@@ -20,15 +20,9 @@
         @!field.error()
       @end
 
-      @field.root({ name: 'videoUrl' })
-        @!field.label({ text: 'URL do vídeo' })
-        @!input.control({ placeholder: 'https://exemplo.com/video.mp4', type: 'url' })
-        @!field.error()
-      @end
-
-      @field.root({ name: 'thumbnailUrl' })
-        @!field.label({ text: 'URL da miniatura (opcional)' })
-        @!input.control({ placeholder: 'https://exemplo.com/imagem.jpg', type: 'url' })
+      @field.root({ name: 'video' })
+        @!field.label({ text: 'Arquivo de vídeo (MP4, até 15 MB)' })
+        @!input.control({ type: 'file', accept: 'video/mp4,.mp4' })
         @!field.error()
       @end
 

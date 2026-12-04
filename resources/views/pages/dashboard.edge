@@ -2,16 +2,34 @@
   @page({ title: 'Olá, ' + user.fullName })
     <div style="display: flex; flex-direction: column; gap: 16px; max-width: 480px;">
 
-      @if(user.role === 'professional')
-        <p>Você é um profissional cadastrado no Velvet.</p>
-        <div style="display: flex; gap: 8px;">
-          @link({ route: 'videos.create', class: 'btn btn--primary btn--sm' })
-            Publicar vídeo
+    @if(user.profile)
+      <h2>{{ user.profile.displayName }}</h2>
+      @link({ route: 'profiles.edit', class: 'btn btn--secondary btn--sm' })
+        Editar perfil
+      @end
+      @link({
+        route: 'profiles.show',
+        routeParams: { id: user.profile.id },
+        class: 'btn btn--secondary btn--sm'
+      })
+        Ver meu perfil público
+      @end
+
+      @link({ route: 'videos.create', class: 'btn btn--primary btn--sm' })
+        Publicar vídeo
+      @end
+
+      <h3>Meus vídeos</h3>
+
+      @if(user.profile.videos.length === 0)
+        <p>Você ainda não publicou nenhum vídeo.</p>
+      @else
+        <ul>
+          @each(video in user.profile.videos)
+            <li>{{ video.title }}</li>
           @end
-          @link({ route: 'videos.index', class: 'btn btn--secondary btn--sm' })
-            Ver feed
-          @end
-        </div>
+        </ul>
+      @end
       @else
         <p>Você está cadastrado como usuário comum. Quer divulgar seus serviços?</p>
         @link({ route: 'profiles.create', class: 'btn btn--primary btn--sm' })
@@ -24,12 +42,6 @@
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         @link({ route: 'videos.index', class: 'btn btn--secondary btn--sm' })
           Feed de vídeos
-        @end
-        @link({ route: 'bo.users.index', class: 'btn btn--secondary btn--sm' })
-          Backoffice — Contas
-        @end
-        @link({ route: 'bo.videos.index', class: 'btn btn--secondary btn--sm' })
-          Backoffice — Vídeos
         @end
       </div>
     </div>

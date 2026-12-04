@@ -31,7 +31,11 @@
                 </a>
               </h2>
               <p style="margin: 0 0 8px; color: var(--muted); font-size: 14px;">
-                por <strong>{{ video.profile?.displayName || 'Criador' }}</strong>
+                @if(video.profile)
+                  por <a href="{{ route('profiles.show', { id: video.profile.id }) }}">{{ video.profile.displayName }}</a>
+                  @else
+                    por Criador
+                  @end
               </p>
               @if(video.description)
                 <p style="margin: 0; font-size: 14px; color: var(--ink-2);">{{ video.description }}</p>

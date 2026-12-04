@@ -1,5 +1,7 @@
 import Video from '#models/video'
 import type { HttpContext } from '@adonisjs/core/http'
+import { videoValidator } from '#validators/video'
+import { salvarVideoComCapa } from '#services/video_service'
 
 export default class VideosController {
   async index({ view, request }: HttpContext) {
@@ -28,7 +30,7 @@ export default class VideosController {
     return view.render('pages/videos/create', { profile: user.profile })
   }
 
-  async store({ request, response, auth }: HttpContext) {
+  async store({ request, response, auth, session }: HttpContext) {
     const user = auth.getUserOrFail()
     await user.load('profile')
 
@@ -36,23 +38,16 @@ export default class VideosController {
       return response.redirect().toRoute('profiles.create')
     }
 
-    const { title, description, videoUrl, thumbnailUrl } = request.only([
-      'title',
-      'description',
-      'videoUrl',
-      'thumbnailUrl',
-    ])
+    const { video } = await request.validateUsing(videoValidator)
 
-    await Video.create({
-      professionalProfileId: user.profile.id,
-      title,
-      description: description || null,
-      videoUrl,
-      thumbnailUrl: thumbnailUrl || null,
-      status: 'published',
-    })
+    try {
+      await salvarVideoComCapa(video)
+      session.flash('success', 'Vídeo salvo e capa gerada.')
+    } catch {
+      session.flash('error', 'Não foi possível salvar o vídeo e gerar a capa.')
+    }
 
-    return response.redirect().toRoute('videos.index')
+    return response.redirect().toRoute('videos.create')
   }
 
   async show({ view, params }: HttpContext) {

@@ -12,6 +12,6 @@ export default class NewAccountController {
     const user = await User.create({ fullName, email, password })
 
     await auth.use('web').login(user)
-    return response.redirect().toRoute('dashboard')
+    return response.redirect().toRoute('home')
   }
 }

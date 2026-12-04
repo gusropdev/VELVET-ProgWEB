@@ -50,7 +50,7 @@ export class UserSchema extends BaseModel {
 }
 
 export class VideoSchema extends BaseModel {
-  static $columns = ['createdAt', 'description', 'id', 'professionalProfileId', 'status', 'thumbnailUrl', 'title', 'updatedAt', 'videoUrl'] as const
+  static $columns = ['createdAt', 'description', 'id', 'professionalProfileId', 'status', 'thumbnailKey', 'thumbnailUrl', 'title', 'updatedAt', 'videoKey', 'videoUrl'] as const
   $columns = VideoSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -63,11 +63,15 @@ export class VideoSchema extends BaseModel {
   @column()
   declare status: string
   @column()
+  declare thumbnailKey: string | null
+  @column()
   declare thumbnailUrl: string | null
   @column()
   declare title: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
-  declare videoUrl: string
+  declare videoKey: string | null
+  @column()
+  declare videoUrl: string | null
 }
