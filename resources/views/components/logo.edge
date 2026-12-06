@@ -1,22 +1,15 @@
-@let(size = $props.get('size', 26))
+@let(size = $props.get('size', 40))
 @link({
   route: 'home',
-  'aria-label': 'Velvet',
-  style: 'display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; font-size: 18px;',
+  'aria-label': 'Velvet, início',
+  class: 'brand',
 })
   <img
     src="/velvet_logo.png"
-    alt="Velvet"
+    alt=""
     width="{{ size }}"
     height="{{ size }}"
-    style="border-radius: 6px; object-fit: contain; vertical-align: middle;"
-    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+    onerror="this.hidden = true"
   />
-  <span
-    style="display: none; align-items: center; justify-content: center; width: {{ size }}px; height: {{ size }}px; border-radius: 7px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700;"
-    aria-hidden="true"
-  >
-    V
-  </span>
   <span>Velvet</span>
 @end

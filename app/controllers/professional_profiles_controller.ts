@@ -44,14 +44,13 @@ export default class ProfessionalProfilesController {
       return response.redirect().toRoute('profiles.create')
     }
 
-    const { displayName, bio, city, category } = await request.validateUsing(
+    const { displayName, bio, city } = await request.validateUsing(
       professionalProfileValidator
     )
 
     user.profile.displayName = displayName
     user.profile.bio = bio ?? null
     user.profile.city = city ?? null
-    user.profile.category = category ?? null
 
     await user.profile.save()
 
@@ -67,7 +66,7 @@ export default class ProfessionalProfilesController {
       return response.redirect().toRoute('dashboard')
     }
 
-    const { displayName, bio, city, category } = await request.validateUsing(
+    const { displayName, bio, city } = await request.validateUsing(
       professionalProfileValidator
     )
 
@@ -76,7 +75,6 @@ export default class ProfessionalProfilesController {
       displayName,
       bio,
       city,
-      category,
     })
 
     if (user.role === 'user') {

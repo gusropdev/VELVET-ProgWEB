@@ -1,6 +1,3 @@
-{{--
-  Navegação principal da aplicação Velvet.
---}}
 @let(nav = [
   { label: 'Feed', route: 'videos.index', icon: 'lucide:play' },
   { label: 'Publicar vídeo', route: 'videos.create', icon: 'lucide:upload' },
@@ -27,7 +24,7 @@
   <body>
     <header class="header header--bar">
       <div class="header__inner">
-        @!logo({ size: 28 })
+        @!logo()
         <div class="header__right">
           @!themeToggle()
           @if(auth?.user)

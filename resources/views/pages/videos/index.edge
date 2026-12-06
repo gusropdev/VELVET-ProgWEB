@@ -1,13 +1,14 @@
 @layouts.app({ title: 'Feed' })
-  @page({ title: 'Velvet', description: 'Descubra profissionais.' })
-    <form method="GET" action="{{ route('videos.index') }}" style="margin-bottom: 24px; display: flex; gap: 8px;">
+  <div class="feed">
+  @page({ title: 'Explorar' })
+    <form method="GET" action="{{ route('videos.index') }}" class="feed__search">
       <input
         type="search"
         name="q"
         value="{{ q || '' }}"
-        placeholder="Buscar por título ou descrição..."
+        aria-label="Buscar por título ou descrição"
+        placeholder="Título ou descrição"
         class="field__input"
-        style="flex: 1;"
       />
       <button type="submit" class="btn btn--primary btn--sm">Buscar</button>
       @if(q)
@@ -21,9 +22,7 @@
       <div style="display: flex; flex-direction: column; gap: 24px;">
         @each(video in videos)
           <div style="border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--card); overflow: hidden;">
-            @if(video.thumbnailUrl)
-              <img src="{{ video.thumbnailUrl }}" alt="{{ video.title }}" style="width: 100%; max-height: 240px; object-fit: cover;" />
-            @end
+            @!videoPlayer({ video })
             <div style="padding: 16px;">
               <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 600;">
                 <a href="{{ route('videos.show', { id: video.id }) }}" style="text-decoration: none; color: inherit;">
@@ -32,7 +31,8 @@
               </h2>
               <p style="margin: 0 0 8px; color: var(--muted); font-size: 14px;">
                 @if(video.profile)
-                  por <a href="{{ route('profiles.show', { id: video.profile.id }) }}">{{ video.profile.displayName }}</a>
+                  por <a class="il" href="{{ route('profiles.show', { id: video.profile.id }) }}">{{ video.profile.displayName }}</a>
+                  <span class="profile-level">Nível {{ video.profile.level }}</span>
                   @else
                     por Criador
                   @end
@@ -42,13 +42,27 @@
               @end
               <div style="margin-top: 14px;">
                 <a href="{{ route('videos.show', { id: video.id }) }}" class="btn btn--secondary btn--sm">
-                  Ver vídeo
+                  Ver detalhes
                 </a>
               </div>
             </div>
           </div>
         @end
       </div>
+        @if(paginacao.hasPages)
+          <nav class="feed__pagination" aria-label="Paginação dos vídeos">
+            @if(paginacao.currentPage > 1)
+              <a class="btn btn--secondary btn--sm" href="{{ paginacao.getPreviousPageUrl() }}">Anterior</a>
+            @end
+
+            <span>Página {{ paginacao.currentPage }} de {{ paginacao.lastPage }}</span>
+
+            @if(paginacao.hasMorePages)
+              <a class="btn btn--secondary btn--sm" href="{{ paginacao.getNextPageUrl() }}">Próxima</a>
+            @end
+          </nav>
+      @end
     @end
   @end
+  </div>
 @end

@@ -1,45 +1,27 @@
 @layouts.app({ title: video.title })
-  @page({ title: video.title })
-    <div style="max-width: 720px;">
-
-      {{-- Player / embed do vídeo --}}
-      <div style="margin-bottom: 24px; border-radius: var(--r-lg); overflow: hidden; background: #000; aspect-ratio: 16/9;">
-        <video
-          src="{{ video.videoUrl }}"
-          controls
-          style="width: 100%; height: 100%; display: block;"
-        ></video>
+  <main class="page watch-page">
+    <a class="il back-link" href="{{ route('videos.index') }}">← Voltar ao feed</a>
+    <article class="watch">
+      <div class="watch__player">
+        @!videoPlayer({ video })
       </div>
-
-      <h1 style="margin: 0 0 8px; font-size: 24px;">{{ video.title }}</h1>
-
-      @if(video.description)
-        <p style="color: var(--muted); margin: 0 0 24px; font-size: 15px;">{{ video.description }}</p>
-      @end
-
-      {{-- Informações do perfil profissional --}}
-      <div style="border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--card); padding: 18px;">
-        <h3 style="margin: 0 0 8px; font-size: 16px; font-weight: 600;">{{ video.profile?.displayName || 'Criador' }}</h3>
-        @if(video.profile?.city)
-          <p style="margin: 0 0 4px; font-size: 14px; color: var(--muted);">
-            📍 {{ video.profile.city }}
-          </p>
+      <div class="watch__info">
+        <h1>{{ video.title }}</h1>
+        @if(video.profile)
+          <a class="watch__author" href="{{ route('profiles.show', { id: video.profile.id }) }}">
+            {{ video.profile.displayName }} <span>Ver perfil →</span>
+          </a>
+          <div class="profile-meta">
+            <span class="profile-level">Nível {{ video.profile.level }}</span>
+            @if(video.profile.city)
+              <span>{{ video.profile.city }}</span>
+            @end
+          </div>
         @end
-        @if(video.profile?.category)
-          <p style="margin: 0 0 8px; font-size: 14px; color: var(--muted);">
-            🏷️ {{ video.profile.category }}
-          </p>
-        @end
-        @if(video.profile?.bio)
-          <p style="margin: 0; font-size: 14px; color: var(--ink-2);">{{ video.profile.bio }}</p>
+        @if(video.description)
+          <p>{{ video.description }}</p>
         @end
       </div>
-
-      <div style="margin-top: 20px;">
-        @link({ route: 'videos.index', class: 'btn btn--secondary btn--sm' })
-          ← Voltar ao feed
-        @end
-      </div>
-    </div>
-  @end
+    </article>
+  </main>
 @end

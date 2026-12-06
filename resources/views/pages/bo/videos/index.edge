@@ -16,10 +16,23 @@
             <tr style="border-bottom: 1px solid var(--line);">
               <td style="padding: 8px 12px; color: var(--subtle);">{{ video.id }}</td>
               <td style="padding: 8px 12px;">
-                <a href="{{ route('videos.show', { id: video.id }) }}">{{ video.title }}</a>
+                @if(video.videoKey && video.thumbnailKey)
+                  {{ video.title }}
+                  @!videoPreview({ videoId: video.id })
+                @else
+                  <a href="{{ route('videos.show', { id: video.id }) }}">{{ video.title }}</a>
+                @end
               </td>
               <td style="padding: 8px 12px;">{{ video.profile ? video.profile.displayName : '—' }}</td>
-              <td style="padding: 8px 12px;">{{ video.status }}</td>
+              <td style="padding: 8px 12px;">
+                {{ video.status }}
+
+                @if(video.status === 'pending')
+                  @form({ route: 'bo.videos.aprovar', routeParams: { id: video.id }, method: 'POST' })
+                    @!button({ text: 'Aprovar', type: 'submit' })
+                  @end
+                @end
+              </td>
               <td style="padding: 8px 12px; color: var(--subtle);">
                 {{ video.createdAt ? video.createdAt.toFormat('dd/MM/yyyy') : '—' }}
               </td>

@@ -18,7 +18,7 @@
   <body>
     <div class="auth">
       <div class="auth__form-col">
-        @!logo({ size: 28 })
+        @!logo()
         <div class="auth__form-wrap">{{{ await $slots.main() }}}</div>
         <div style="height: 20px;"></div>
       </div>
@@ -28,12 +28,12 @@
           @!themeToggle()
         </div>
 
-        <p class="auth__quote">Descoberta de perfis profissionais através de vídeos curtos.</p>
+        <p class="auth__quote">Conheça acompanhantes de luxo pelos seus próprios vídeos.</p>
 
         <div>
           <div class="pitch__t">Plataforma (+18)</div>
           <p class="pitch__p">
-            Explore o catálogo público de vídeos ou crie uma conta para gerenciar seu perfil profissional.
+            Explore os perfis por vídeo ou crie o seu para se apresentar.
           </p>
           @link({ route: 'videos.index', class: 'il pitch__a' })
             Explorar feed →

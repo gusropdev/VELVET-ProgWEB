@@ -1,0 +1,21 @@
+@let(videoId = $props.get('videoId'))
+
+<details>
+    <summary>
+    <img
+        src="{{ route('videos.midiaPrivada', { id: videoId, tipo: 'capa' }) }}"
+        alt="Capa do vídeo"
+        width="160"
+        loading="lazy"
+    />
+    Ver prévia
+    </summary>
+  <video
+    controls
+    playsinline
+    preload="none"
+    width="320"
+    poster="{{ route('videos.midiaPrivada', { id: videoId, tipo: 'capa' }) }}"
+    src="{{ route('videos.midiaPrivada', { id: videoId, tipo: 'video' }) }}"
+  ></video>
+</details>

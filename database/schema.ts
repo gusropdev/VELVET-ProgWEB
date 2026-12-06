@@ -8,12 +8,10 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class ProfessionalProfileSchema extends BaseModel {
-  static $columns = ['bio', 'category', 'city', 'createdAt', 'displayName', 'id', 'isVerified', 'updatedAt', 'userId'] as const
+  static $columns = ['bio', 'city', 'createdAt', 'displayName', 'id', 'isVerified', 'presentation', 'updatedAt', 'userId'] as const
   $columns = ProfessionalProfileSchema.$columns
   @column()
   declare bio: string | null
-  @column()
-  declare category: string | null
   @column()
   declare city: string | null
   @column.dateTime({ autoCreate: true })
@@ -24,6 +22,8 @@ export class ProfessionalProfileSchema extends BaseModel {
   declare id: number
   @column()
   declare isVerified: boolean
+  @column()
+  declare presentation: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()

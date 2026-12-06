@@ -1,5 +1,6 @@
 @layouts.app({ title: 'Backoffice — Contas' })
   @page({ title: 'Backoffice — Contas', description: 'Lista de todas as contas cadastradas.' })
+    <p>Todo perfil começa no nível Inicial. Após a verificação, a apresentação define o nível: Clássica corresponde a Verificado, Autoral a Privé e Exclusiva a Velvet.</p>
     <div style="overflow-x: auto;">
       <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
         <thead>
@@ -9,6 +10,7 @@
             <th style="text-align: left; padding: 8px 12px;">E-mail</th>
             <th style="text-align: left; padding: 8px 12px;">Role</th>
             <th style="text-align: left; padding: 8px 12px;">Perfil público</th>
+            <th style="text-align: left; padding: 8px 12px;">Curadoria</th>
             <th style="text-align: left; padding: 8px 12px;">Cadastro</th>
           </tr>
         </thead>
@@ -20,6 +22,26 @@
               <td style="padding: 8px 12px;">{{ user.email }}</td>
               <td style="padding: 8px 12px;">{{ user.role }}</td>
               <td style="padding: 8px 12px;">{{ user.profile ? user.profile.displayName : '—' }}</td>
+              <td style="padding: 8px 12px;">
+                @if(user.profile)
+                  <details>
+                    <summary>Nível {{ user.profile.level }}</summary>
+                    @form({ route: 'bo.profiles.avaliar', routeParams: { id: user.profile.id } })
+                      <label><input type="checkbox" name="verified" value="1" {{ user.profile.isVerified ? 'checked' : '' }} /> Perfil verificado</label>
+                      <label>Apresentação
+                        <select name="presentation">
+                          @each(item in presentations)
+                            <option {{ item === user.profile.presentation ? 'selected' : '' }}>{{ item }}</option>
+                          @end
+                        </select>
+                      </label>
+                      <button type="submit" class="btn btn--secondary btn--sm">Salvar avaliação</button>
+                    @end
+                  </details>
+                @else
+                  —
+                @end
+              </td>
               <td style="padding: 8px 12px; color: var(--subtle);">{{ user.createdAt.toFormat('dd/MM/yyyy') }}</td>
             </tr>
           @end

@@ -1,35 +1,38 @@
 @layouts.app({ title: profile.displayName })
-  @page({ title: profile.displayName })
-    @if(profile.city)
-      <p>Cidade: {{ profile.city }}</p>
-    @end
+  <main class="page portfolio">
+    <a class="il back-link" href="{{ route('videos.index') }}">← Voltar ao feed</a>
+    <header class="portfolio__header">
+      <h1>{{ profile.displayName }}</h1>
+      <div class="profile-meta">
+        <span class="profile-level">Nível {{ profile.level }}</span>
+        @if(profile.city)
+          <span>{{ profile.city }}</span>
+        @end
+      </div>
+      @if(profile.bio)
+        <p>{{ profile.bio }}</p>
+      @end
+    </header>
 
-    @if(profile.bio)
-      <p>{{ profile.bio }}</p>
-    @end
-
-    @if(profile.category)
-      <p>Especialidade: {{ profile.category }}</p>
-    @end
-
-    <h2>Vídeos publicados</h2>
-
+    <h2>Vídeos publicados <small>({{ videos.length }})</small></h2>
     @if(videos.length === 0)
-      <p>Este perfil ainda não tem vídeos publicados.</p>
+      <p>Este perfil ainda não publicou vídeos.</p>
     @else
-      <ul>
+      <ul class="portfolio__grid">
         @each(video in videos)
+          @let(capa = video.thumbnailKey ? route('videos.midiaPublica', { id: video.id, tipo: 'capa' }) : video.thumbnailUrl)
           <li>
-            <a href="{{ route('videos.show', { id: video.id }) }}">
-              {{ video.title }}
+            <a class="portfolio__clip" href="{{ route('videos.show', { id: video.id }) }}">
+              @if(capa)
+                <img src="{{ capa }}" alt="" loading="lazy" />
+              @else
+                <span class="portfolio__placeholder" aria-hidden="true">▶</span>
+              @end
+              <span class="portfolio__title">{{ video.title }}</span>
             </a>
           </li>
         @end
       </ul>
     @end
-
-    @link({ route: 'videos.index' })
-      Voltar ao feed
-    @end
-  @end
+  </main>
 @end

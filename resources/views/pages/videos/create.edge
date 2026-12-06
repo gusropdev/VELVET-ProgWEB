@@ -1,7 +1,6 @@
 @layouts.app({ title: 'Publicar vídeo' })
   @page({ title: 'Publicar vídeo', description: 'Adicione um novo vídeo ao seu perfil.' })
 
-    {{-- Informação do perfil autenticado --}}
     <p style="margin-bottom: 24px; color: var(--subtle); font-size: 14px;">
       Publicando como: <strong>{{ profile.displayName }}</strong>
     </p>
@@ -21,7 +20,7 @@
       @end
 
       @field.root({ name: 'video' })
-        @!field.label({ text: 'Arquivo de vídeo (MP4, até 15 MB)' })
+        @!field.label({ text: 'Arquivo de vídeo (MP4, de 1 a 60 segundos, até 15 MB)' })
         @!input.control({ type: 'file', accept: 'video/mp4,.mp4' })
         @!field.error()
       @end

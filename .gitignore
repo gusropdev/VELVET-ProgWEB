@@ -6,9 +6,8 @@ tmp/*
 
 # Secrets
 .env
-.env.local
-.env.production.local
-.env.development.local
+.env.*
+!.env.example
 
 # Frontend assets compiled code
 public/assets
@@ -25,8 +24,11 @@ yarn-error.log
 # Platform specific
 .DS_Store
 
-/ROADMAP_VELVET.md
-
 /storage/videos/
 
-/CHECKLIST_REQUISITOS.md
+# Documentos e ferramentas locais
+[Rr][Oo][Tt][Ee][Ii][Rr][Oo]*.md
+[Rr][Oo][Aa][Dd][Mm][Aa][Pp]*.md
+[Cc][Hh][Ee][Cc][Kk][Ll][Ii][Ss][Tt]*.md
+/.codex/
+/resources/views/pages/profiles/app/

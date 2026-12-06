@@ -4,6 +4,7 @@
 
     @if(user.profile)
       <h2>{{ user.profile.displayName }}</h2>
+      <p class="profile-level">Nível {{ user.profile.level }}</p>
       @link({ route: 'profiles.edit', class: 'btn btn--secondary btn--sm' })
         Editar perfil
       @end
@@ -26,7 +27,22 @@
       @else
         <ul>
           @each(video in user.profile.videos)
-            <li>{{ video.title }}</li>
+          @if(video.videoKey && video.thumbnailKey)
+            @!videoPreview({ videoId: video.id })
+          @end
+                @form({
+                route: 'videos.destroy',
+                routeParams: { id: video.id },
+                onsubmit: "return confirm('Remover este vídeo?')"
+              })
+                @!button({ text: 'Remover', type: 'submit' })
+              @end
+            <li>
+              {{ video.title }}
+              @if(video.status === 'pending')
+                — Em análise
+              @end
+            </li>
           @end
         </ul>
       @end

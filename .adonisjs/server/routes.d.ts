@@ -17,11 +17,16 @@ export type ScannedRoutes = {
     'profiles.update': { paramsTuple?: []; params?: {} }
     'videos.create': { paramsTuple?: []; params?: {} }
     'videos.store': { paramsTuple?: []; params?: {} }
+    'videos.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.midiaPrivada': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'videos.index': { paramsTuple?: []; params?: {} }
     'videos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.midiaPublica': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'profiles.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bo.users.index': { paramsTuple?: []; params?: {} }
+    'bo.profiles.avaliar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bo.videos.index': { paramsTuple?: []; params?: {} }
+    'bo.videos.aprovar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
@@ -31,8 +36,10 @@ export type ScannedRoutes = {
     'profiles.create': { paramsTuple?: []; params?: {} }
     'profiles.edit': { paramsTuple?: []; params?: {} }
     'videos.create': { paramsTuple?: []; params?: {} }
+    'videos.midiaPrivada': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'videos.index': { paramsTuple?: []; params?: {} }
     'videos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.midiaPublica': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'profiles.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bo.users.index': { paramsTuple?: []; params?: {} }
     'bo.videos.index': { paramsTuple?: []; params?: {} }
@@ -45,8 +52,10 @@ export type ScannedRoutes = {
     'profiles.create': { paramsTuple?: []; params?: {} }
     'profiles.edit': { paramsTuple?: []; params?: {} }
     'videos.create': { paramsTuple?: []; params?: {} }
+    'videos.midiaPrivada': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'videos.index': { paramsTuple?: []; params?: {} }
     'videos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.midiaPublica': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'tipo': ParamValue} }
     'profiles.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bo.users.index': { paramsTuple?: []; params?: {} }
     'bo.videos.index': { paramsTuple?: []; params?: {} }
@@ -57,9 +66,14 @@ export type ScannedRoutes = {
     'session.destroy': { paramsTuple?: []; params?: {} }
     'profiles.store': { paramsTuple?: []; params?: {} }
     'videos.store': { paramsTuple?: []; params?: {} }
+    'bo.profiles.avaliar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'bo.videos.aprovar': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PATCH: {
     'profiles.update': { paramsTuple?: []; params?: {} }
+  }
+  DELETE: {
+    'videos.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

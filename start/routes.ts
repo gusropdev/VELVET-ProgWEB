@@ -11,7 +11,6 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
-// Página inicial — redireciona para o feed de vídeos ou para o perfil profissional
 router.get('/', async ({ auth, response }) => {
   const user = auth.user
 
@@ -25,7 +24,7 @@ router.get('/', async ({ auth, response }) => {
 
   return response.redirect().toRoute('videos.index')
 }).as('home')
-// autenticação
+
 router
   .group(() => {
     router.get('signup', [controllers.NewAccount, 'create']).as('new_account.create')
@@ -36,13 +35,11 @@ router
   })
   .use(middleware.guest())
 
-// area autenticada
 router
   .group(() => {
     router.get('/dashboard', [controllers.Dashboard, 'index']).as('dashboard')
     router.post('logout', [controllers.Session, 'destroy']).as('session.destroy')
 
-    // Perfil profissional — criação
     router.get('/profiles/create', [controllers.ProfessionalProfiles, 'create']).as('profiles.create')
     router.post('/profiles', [controllers.ProfessionalProfiles, 'store']).as('profiles.store')
     router.get('/me/edit', [controllers.ProfessionalProfiles, 'edit']).as('profiles.edit')
@@ -50,26 +47,30 @@ router
   })
   .use(middleware.auth())
 
-// vídeos, publicação exige login
 router
   .group(() => {
     router.get('/videos/create', [controllers.Videos, 'create']).as('videos.create')
     router.post('/videos', [controllers.Videos, 'store']).as('videos.store')
+    router.delete('/me/videos/:id', [controllers.Videos, 'destroy']).as('videos.destroy')
+    router
+      .get('/me/videos/:id/:tipo', [controllers.Videos, 'midiaPrivada'])
+      .as('videos.midiaPrivada')
   })
   .use(middleware.auth())
 
-// vídeos, feed e detalhes são públicos
 router.get('/videos', [controllers.Videos, 'index']).as('videos.index')
 router.get('/videos/:id', [controllers.Videos, 'show']).as('videos.show')
+router
+  .get('/videos/:id/midia/:tipo', [controllers.Videos, 'midiaPublica'])
+  .as('videos.midiaPublica')
 router.get('/profiles/:id', [controllers.ProfessionalProfiles, 'show']).as('profiles.show')
 
-
-// backoffice
-// Backoffice — exige login e papel de administrador
 router
   .group(() => {
     router.get('/bo/users', [controllers.BoUsers, 'index']).as('bo.users.index')
+    router.post('/bo/profiles/:id/avaliar', [controllers.BoUsers, 'avaliarPerfil']).as('bo.profiles.avaliar')
     router.get('/bo/videos', [controllers.BoVideos, 'index']).as('bo.videos.index')
+    router.post('/bo/videos/:id/aprovar', [controllers.BoVideos, 'aprovar']).as('bo.videos.aprovar')
   })
   .use(middleware.auth())
   .use(middleware.admin())

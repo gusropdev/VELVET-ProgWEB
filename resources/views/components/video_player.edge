@@ -1,0 +1,12 @@
+@let(video = $props.get('video'))
+@let(mp4 = video.videoKey ? route('videos.midiaPublica', { id: video.id, tipo: 'video' }) : video.videoUrl)
+@let(capa = video.thumbnailKey ? route('videos.midiaPublica', { id: video.id, tipo: 'capa' }) : video.thumbnailUrl)
+
+<video
+  src="{{ mp4 }}"
+  poster="{{ capa }}"
+  controls
+  playsinline
+  preload="none"
+  style="display: block; width: 100%; max-height: 70vh;"
+></video>
