@@ -25,6 +25,7 @@ export default class ProfessionalProfilesController {
 
     return view.render('pages/profiles/create')
   }
+
   async edit({ auth, view, response }: HttpContext) {
     const user = auth.getUserOrFail()
     await user.load('profile')
@@ -56,7 +57,6 @@ export default class ProfessionalProfilesController {
 
     return response.redirect().toRoute('dashboard')
   }
-
 
   async store({ request, response, auth }: HttpContext) {
     const user = auth.getUserOrFail()

@@ -5,6 +5,7 @@ import { DuracaoInvalida, registrarVideoPendente, removerVideo } from '#services
 import app from '@adonisjs/core/services/app'
 
 export default class VideosController {
+
   async index({ view, request }: HttpContext) {
     const q = request.input('q')?.trim()
 
